@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Приглашение для Валерии Гориной 🐱</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ffe6f0 0%, #ffd1dc 50%, #ffb6c1 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            padding: 20px;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            border-radius: 40px;
+            padding: 40px 50px;
+            box-shadow: 0 20px 60px rgba(255, 105, 135, 0.3);
+            text-align: center;
+            max-width: 600px;
+            width: 100%;
+            position: relative;
+            border: 3px solid #fff;
+        }
+
+        .cat {
+            font-size: 100px;
+            line-height: 1;
+            margin-bottom: 10px;
+            animation: bounce 1.5s ease-in-out infinite;
+            display: inline-block;
+            user-select: none;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0) rotate(-3deg); }
+            50% { transform: translateY(-15px) rotate(3deg); }
+        }
+
+        .cat.wiggle {
+            animation: wiggle 0.4s ease-in-out;
+        }
+
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(0); }
+            25% { transform: rotate(-12deg) scale(1.1); }
+            75% { transform: rotate(12deg) scale(1.1); }
+        }
+
+        h1 {
+            color: #d6336c;
+            font-size: 28px;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            color: #a61e4d;
+            font-size: 18px;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+            min-height: 70px;
+            position: relative;
+        }
+
+        button {
+            padding: 16px 45px;
+            font-size: 20px;
+            font-weight: 700;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: inherit;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-yes {
+            background: linear-gradient(135deg, #ff6b9d, #d6336c);
+            color: white;
+            box-shadow: 0 8px 20px rgba(214, 51, 108, 0.4);
+            z-index: 2;
+        }
+
+        .btn-yes:hover {
+            transform: scale(1.08);
+            box-shadow: 0 12px 28px rgba(214, 51, 108, 0.6);
+        }
+
+        .btn-yes:active {
+            transform: scale(0.95);
+        }
+
+        .btn-no {
+            background: linear-gradient(135deg, #c0c0c0, #999);
+            color: white;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            position: absolute;
+            transition: all 0.3s ease;
+        }
+
+        .heart-burst {
+            position: fixed;
+            font-size: 40px;
+            pointer-events: none;
+            animation: burst 1.5s ease-out forwards;
+            z-index: 100;
+        }
+
+        @keyframes burst {
+            0% {
+                opacity: 1;
+                transform: translate(0, 0) scale(0.5);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(var(--tx), var(--ty)) scale(1.5);
+            }
+        }
+
+        .final-screen {
+            animation: fadeIn 1s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .final-text {
+            font-size: 22px;
+            color: #d6336c;
+            line-height: 1.7;
+            font-weight: 600;
+        }
+
+        .final-text .highlight {
+            font-size: 26px;
+            display: block;
+            margin-top: 15px;
+            color: #a61e4d;
+        }
+
+        .step-indicator {
+            margin-top: 25px;
+            color: #f08cae;
+            font-size: 14px;
+            letter-spacing: 2px;
+        }
+
+        .sparkle {
+            font-size: 30px;
+            animation: sparkle 2s infinite;
+            display: inline-block;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.2); }
+        }
+
+        @media (max-width: 500px) {
+            .container {
+                padding: 30px 20px;
+            }
+            h1 { font-size: 22px; }
+            .cat { font-size: 75px; }
+            button { padding: 14px 30px; font-size: 17px; }
+            .subtitle { font-size: 15px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="app">
+        <!-- Содержимое генерируется в JS -->
+    </div>
+
+    <script>
+        const app = document.getElementById('app');
+        let currentStep = 0;
+
+        const steps = [
+            {
+                cat: '🐱',
+                title: 'Валерия Горина! 💕',
+                subtitle: 'У меня к тебе один очень важный вопрос...<br>Ты пойдёшь со мной на свидание?',
+                yesText: 'Да! 💖',
+                noText: 'Нет'
+            },
+            {
+                cat: '⛸️🐱',
+                title: 'Урааа! Ты согласилась! 🎉',
+                subtitle: 'Тогда следующий вопрос:<br>Пойдём на каток? ⛸️',
+                yesText: 'Да, на каток! ❄️',
+                noText: 'Нет'
+            },
+            {
+                cat: '🍽️🐱',
+                title: 'Отлично! Каток — это супер! ⛸️✨',
+                subtitle: 'А после катка —<br>пойдём в ресторан? 🍝',
+                yesText: 'Да, в ресторан! 🥂',
+                noText: 'Нет'
+            }
+        ];
+
+        function renderStep() {
+            if (currentStep >= steps.length) {
+                renderFinal();
+                return;
+            }
+
+            const step = steps[currentStep];
+
+            app.innerHTML = `
+                <div class="cat" id="cat">${step.cat}</div>
+                <h1>${step.title}</h1>
+                <p class="subtitle">${step.subtitle}</p>
+                <div class="buttons" id="buttons">
+                    <button class="btn-yes" id="btnYes">${step.yesText}</button>
+                    <button class="btn-no" id="btnNo">${step.noText}</button>
+                </div>
+                <div class="step-indicator">Шаг ${currentStep + 1} из ${steps.length}</div>
+            `;
+
+            setupButtons();
+        }
+
+        function setupButtons() {
+            const btnYes = document.getElementById('btnYes');
+            const btnNo = document.getElementById('btnNo');
+            const cat = document.getElementById('cat');
+            const buttonsContainer = document.getElementById('buttons');
+
+            btnYes.addEventListener('click', () => {
+                // Анимация котика
+                cat.classList.add('wiggle');
+                setTimeout(() => cat.classList.remove('wiggle'), 400);
+
+                // Взрыв сердечек
+                createHearts(btnYes);
+
+                // Переход к следующему шагу
+                setTimeout(() => {
+                    currentStep++;
+                    renderStep();
+                }, 500);
+            });
+
+            // Кнопка "Нет" убегает при наведении и клике
+            const moveNoButton = (e) => {
+                const containerRect = buttonsContainer.getBoundingClientRect();
+                const btnRect = btnNo.getBoundingClientRect();
+
+                // Случайная позиция внутри контейнера
+                const maxX = containerRect.width - btnRect.width;
+                const maxY = containerRect.height - btnRect.height;
+
+                const randomX = Math.random() * maxX;
+                const randomY = Math.random() * maxY;
+
+                btnNo.style.left = randomX + 'px';
+                btnNo.style.top = randomY + 'px';
+                btnNo.style.position = 'absolute';
+            };
+
+            btnNo.addEventListener('mouseenter', moveNoButton);
+            btnNo.addEventListener('click', (e) => {
+                e.preventDefault();
+                moveNoButton();
+            });
+            // Для тач-устройств
+            btnNo.addEventListener('touchstart', (e) => {
+                e.preventDefault();
+                moveNoButton();
+            });
+        }
+
+        function createHearts(originEl) {
+            const rect = originEl.getBoundingClientRect();
+            const centerX = rect.left + rect.width / 2;
+            const centerY = rect.top + rect.height / 2;
+
+            const hearts = ['💖', '💕', '❤️', '💗', '💘', '🌸', '✨'];
+
+            for (let i = 0; i < 12; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart-burst';
+                heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.left = centerX + 'px';
+                heart.style.top = centerY + 'px';
+
+                const angle = (Math.PI * 2 * i) / 12;
+                const distance = 100 + Math.random() * 150;
+                const tx = Math.cos(angle) * distance;
+                const ty = Math.sin(angle) * distance;
+
+                heart.style.setProperty('--tx', tx + 'px');
+                heart.style.setProperty('--ty', ty + 'px');
+
+                document.body.appendChild(heart);
+
+                setTimeout(() => heart.remove(), 1500);
+            }
+        }
+
+        function renderFinal() {
+            app.innerHTML = `
+                <div class="final-screen">
+                    <div class="cat">🐱💕</div>
+                    <h1>Договорились! 🎉</h1>
+                    <p class="final-text">
+                        <span class="sparkle">✨</span> Каток, ресторан и море эмоций — всё это ждёт нас! <span class="sparkle">✨</span>
+                        <span class="highlight">Я буду ждать тебя...<br>и уже скучаю 🥺💗</span>
+                    </p>
+                    <div class="step-indicator">С любовью, твой котик 🐾</div>
+                </div>
+            `;
+
+            // Дополнительный взрыв сердечек
+            setTimeout(() => {
+                const container = document.querySelector('.container');
+                const rect = container.getBoundingClientRect();
+                const fakeBtn = { getBoundingClientRect: () => rect };
+                createHearts(fakeBtn);
+            }, 300);
+
+            setInterval(() => {
+                const container = document.querySelector('.container');
+                if (!container) return;
+                const rect = container.getBoundingClientRect();
+                const fakeBtn = { getBoundingClientRect: () => rect };
+                createHearts(fakeBtn);
+            }, 2000);
+        }
+
+        // Запуск
+        renderStep();
+    </script>
+</body>
+</html>
